@@ -1,0 +1,295 @@
+{% load crispy_forms_tags %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <title>Home</title>
+    <!-- Bootstrap core CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" href="{% static 'CADASTRE/css/fontawesome.css' %}">
+    <link rel="stylesheet" href="{% static 'CADASTRE/css/templatemo-574-mexant.css' %}">
+    <link rel="stylesheet" href="{% static 'CADASTRE/css/owl.css' %}">
+    <link rel="stylesheet" href="{% static 'CADASTRE/css/animate.css' %}">
+    <link rel="stylesheet" href="{% static 'CADASTRE/css/swiper-bundle.min.css' %}">
+    <style>
+        .content-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .query-plans-container {
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 5px;
+            padding: 40px;
+            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+        .wide-input {
+            width: 100%;
+            font-weight: bold;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .green-button {
+            background-color: #43ba7f;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .green-button:hover {
+            background-color: #2e8e5f;
+        }
+        .coordinate { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+    <header class="header-area header-sticky">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="main-nav">
+                        <a href="{% url 'home' %}" class="logo">
+                            <img src="{% static 'CADASTRE/images/done1.png' %}" alt="">
+                        </a>
+                        <ul class="nav">
+                            <li class="scroll-to-section"><a href="{% url 'home' %}" class="active">Home</a></li>
+                            <li class="scroll-to-section"><a href="#about">About</a></li>
+                            <li class="has-sub">
+                                <a href="javascript:void(0)">Explore</a>
+                                <ul class="sub-menu">
+                                    <li><a href="{% url 'profile' %}">Profile</a></li>
+                                    <li><a href="{% url 'query_plan' %}">Query Pillar</a></li>
+                                    <li><a href="{% url 'convert_coordinates' %}">Converter</a></li>
+                                    <li><a href="{% url 'search_surveyors' %}">Find Surveyor</a></li>
+                                    <li><a href="{% url 'check_coordinates' %}">Land Check</a></li>
+                                    <li><a href="{% url 'login' %}">Logout</a></li>
+                                </ul>
+                            </li>
+                            <li class="scroll-to-section"><a href="{% url 'contact_us' %}">Contact Us</a></li>
+                        </ul>
+                        <a class='menu-trigger'>
+                            <span>Menu</span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="page-heading">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="header-text">
+                        <h2>Submit Plan</h2>
+                        <div class="div-dec"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <section class="query-plans-section">
+        <div class="query-plans-container">
+          {% block content %}
+          <div class="container mt-5">
+            <div class="row justify-content-center">
+              <div class="col-md-8">
+                {% if error_message %}
+                <div class="alert alert-danger">{{ error_message }}</div>
+                {% endif %}
+                <form method="post" class="mb-4">
+                  {% csrf_token %}
+                  {{ form|crispy }}
+                  <div class="mb-3">
+                    <label for="plannumber" class="form-label">Plan Number:</label>
+                    <input type="text" name="plannumber" class="form-control" placeholder="Enter the plan number" required>
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col-md-6">
+                      <label for="area" class="form-label">Area:</label>
+                      <input type="text" name="area" class="form-control" placeholder="Enter the area">
+                    </div>
+                    <div class="col-md-6">
+                      <label for="location" class="form-label">Location:</label>
+                      <input type="text" name="location" class="form-control" placeholder="Enter the location">
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label for="surveyor" class="form-label">Surveyor:</label>
+                    <input type="text" name="surveyor" class="form-control" placeholder="Enter the surveyor's name">
+                  </div>
+                  <div class="mb-3">
+                    <label for="coordinatesystem" class="form-label">Coordinate System:</label>
+                    <input type="text" name="coordinatesystem" class="form-control" placeholder="Enter the coordinate system">
+                  </div>
+                  <div class="mb-3">
+                    <label for="date" class="form-label">Date:</label>
+                    <input type="date" name="date" class="form-control">
+                  </div>
+                  <div class="mb-3">
+                    <label for="num_coordinates" class="form-label">Number of Coordinates:</label>
+                    <input type="number" name="num_coordinates" id="num_coordinates" class="form-control" min="1" value="1" required>
+                  </div>
+                  <div id="coordinates">
+                    <h3>Coordinates:</h3>
+                    <div class="coordinate">
+                      <label for="pillarnumber">Pillar Number:</label>
+                      <input type="text" name="pillarnumber[]" class="form-control" placeholder="Enter pillar number"><br>
+                      <label for="eastings">Eastings:</label>
+                      <input type="text" name="eastings[]" class="form-control" placeholder="Enter eastings"><br>
+                      <label for="northings">Northings:</label>
+                      <input type="text" name="northings[]" class="form-control" placeholder="Enter northings"><br>
+                    </div>
+                  </div>
+                  <button type="button" id="addCoordinateButton" class="btn btn-secondary">Add Coordinate</button>
+                  <button type="submit" class="btn btn-primary mt-3">Add Plan</button>
+                </form>
+              </div>
+            </div>
+          </div>
+          
+          <script>
+          const numCoordinatesInput = document.getElementById('num_coordinates');
+          const coordinatesDiv = document.getElementById('coordinates');
+          const addCoordinateButton = document.getElementById('addCoordinateButton');
+          
+          addCoordinateButton.addEventListener('click', () => {
+            const numCoordinates = coordinatesDiv.querySelectorAll('.coordinate').length;
+          
+            if (numCoordinates >= numCoordinatesInput.valueAsNumber) {
+              alert('Maximum number of coordinates reached');
+              return;
+            }
+          
+            const coordinateInputs = `
+              <div class="coordinate">
+                <h3>Coordinate ${numCoordinates + 1}</h3>
+                <label for="pillarnumber">Pillar Number:</label>
+                <input type="text" name="pillarnumber[]" class="form-control" placeholder="Enter pillar number"><br>
+                <label for="eastings">Eastings:</label>
+                <input type="text" name="eastings[]" class="form-control" placeholder="Enter eastings"><br>
+                <label for="northings">Northings:</label>
+                <input type="text" name="northings[]" class="form-control" placeholder="Enter northings"><br>
+              </div>
+            `;
+          
+            coordinatesDiv.insertAdjacentHTML('beforeend', coordinateInputs);
+          });
+          </script>
+          {% endblock %}
+        </div>
+    </section>
+    <section class="partners">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-2 col-sm-4 col-6">
+                    <div class="item">
+                        <img src="{% static 'CADASTRE/images/nis.png' %}" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-sm-4 col-6">
+                    <div class="item">
+                        <img src="assets/images/client-01.png" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-sm-4 col-6">
+                    <div class="item">
+                        <img src="assets/images/client-01.png" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-sm-4 col-6">
+                    <div class="item">
+                        <img src="assets/images/client-01.png" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-sm-4 col-6">
+                    <div class="item">
+                        <img src="assets/images/client-01.png" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-sm-4 col-6">
+                    <div class="item">
+                        <img src="assets/images/client-01.png" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="mt-auto">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <p>Copyright © 2022 Land Information
+                    <br>Designed by <a title="CSS Templates" rel="sponsored" href="https://templatemo.com" target="_blank">TemplateMo</a> Distributed By <a title="CSS Templates" rel="sponsored" href="https://themewagons.com" target="_blank">ThemeWagon</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="{% static 'CADASTRE/js/isotope.min.js' %}"></script>
+    <script src="{% static 'CADASTRE/js/owl-carousel.js' %}"></script>
+    <script src="{% static 'CADASTRE/js/tabs.js' %}"></script>
+    <script src="{% static 'CADASTRE/js/swiper.js' %}"></script>
+    <script src="{% static 'CADASTRE/js/custom.js' %}"></script>
+    <script>
+        var interleaveOffset = 0.5;
+        var swiperOptions = {
+            loop: true,
+            speed: 1000,
+            grabCursor: true,
+            watchSlidesProgress: true,
+            mousewheelControl: true,
+            keyboardControl: true,
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev"
+            },
+            on: {
+                progress: function() {
+                    var swiper = this;
+                    for (var i = 0; i < swiper.slides.length; i++) {
+                        var slideProgress = swiper.slides[i].progress;
+                        var innerOffset = swiper.width * interleaveOffset;
+                        var innerTranslate = slideProgress * innerOffset;
+                        swiper.slides[i].querySelector(".slide-inner").style.transform =
+                            "translate3d(" + innerTranslate + "px, 0, 0)";
+                    }
+                },
+                touchStart: function() {
+                    var swiper = this;
+                    for (var i = 0; i < swiper.slides.length; i++) {
+                        swiper.slides[i].style.transition = "";
+                    }
+                },
+                setTransition: function(speed) {
+                    var swiper = this;
+                    for (var i = 0; i < swiper.slides.length; i++) {
+                        swiper.slides[i].style.transition = speed + "ms";
+                        swiper.slides[i].querySelector(".slide-inner").style.transition =
+                            speed + "ms";
+                    }
+                }
+            }
+        };
+        var swiper = new Swiper(".swiper-container", swiperOptions);
+    </script>
+</body>
+</html>

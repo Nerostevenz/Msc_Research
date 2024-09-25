@@ -1,0 +1,127 @@
+2023/09/04 17:51:30 Starting OSGeo4W install, version 2.579
+2023/09/04 17:51:30 using locales .1252
+2023/09/04 17:51:30 io_stream_cygfile: fopen(/etc/setup/setup.rc) failed 2 No such file or directory
+2023/09/04 17:51:30 Current Directory: C:\Users\Tony\AppData\Local\Temp
+2023/09/04 17:51:30 Root Directory: C:\OSGeo4W
+2023/09/04 17:56:17 source: network install
+2023/09/04 18:05:50 root: C:\Users\Tony\Documents\VICTOR\VICTOR
+2023/09/04 18:06:07 root: C:\Users\Tony\Documents\VICTOR\VICTOR
+2023/09/04 18:06:18 Selected local directory: C:\Users\Tony\AppData\Local\Temp
+2023/09/04 18:06:18 Menu name: OSGeo4W
+2023/09/04 18:06:23 net: Preconfig
+2023/09/04 18:06:32 site: https://download.osgeo.org/osgeo4w/v2/
+2023/09/04 18:06:34 io_stream_cygfile: fopen(/etc/setup/installed.db) failed 2 No such file or directory
+2023/09/04 18:06:34 io_stream_cygfile: fopen(/etc/setup/timestamp) failed 2 No such file or directory
+2023/09/04 18:09:45 Adding required dependency arrow-cpp: Selecting version 7.0.0-6 for installation.
+2023/09/04 18:09:45 Adding required dependency base: Selecting version 1.0.0-20 for installation.
+2023/09/04 18:09:45 Adding required dependency brotli: Selecting version 1.0.9-1 for installation.
+2023/09/04 18:09:45 Adding required dependency cairo: Selecting version 1.17.2-7 for installation.
+2023/09/04 18:09:45 Adding required dependency curl: Selecting version 8.1.2-1 for installation.
+2023/09/04 18:09:45 Adding required dependency curl-ca-bundle: Selecting version 8.1.2-1 for installation.
+2023/09/04 18:09:45 Adding required dependency expat: Selecting version 2.2.10-4 for installation.
+2023/09/04 18:09:45 Adding required dependency freetype: Selecting version 2.10.2-1 for installation.
+2023/09/04 18:09:45 Adding required dependency freexl: Selecting version 2.0.0-2 for installation.
+2023/09/04 18:09:45 Adding required dependency gdal307-runtime: Selecting version 3.7.1-3 for installation.
+2023/09/04 18:09:45 Adding required dependency geos: Selecting version 3.12.0-1 for installation.
+2023/09/04 18:09:45 Adding required dependency hdf4: Selecting version 4.2.16-1 for installation.
+2023/09/04 18:09:45 Adding required dependency hdf5: Selecting version 1.14.0-1 for installation.
+2023/09/04 18:09:45 Adding required dependency icu: Selecting version 67.1-4 for installation.
+2023/09/04 18:09:45 Adding required dependency lerc: Selecting version 3.0-1 for installation.
+2023/09/04 18:09:45 Adding required dependency libiconv: Selecting version 1.16-1 for installation.
+2023/09/04 18:09:45 Adding required dependency libjpeg-turbo: Selecting version 2.0.7-esr-1 for installation.
+2023/09/04 18:09:45 Adding required dependency libjxl: Selecting version 0.8.1-1 for installation.
+2023/09/04 18:09:45 Adding required dependency libmysql: Selecting version 8.0.21-1 for installation.
+2023/09/04 18:09:45 Adding required dependency libpng: Selecting version 1.6.37-3 for installation.
+2023/09/04 18:09:45 Adding required dependency libpq: Selecting version 15.2-1 for installation.
+2023/09/04 18:09:45 Adding required dependency librttopo: Selecting version 1.1.0-14 for installation.
+2023/09/04 18:09:45 Adding required dependency libspatialite: Selecting version 5.1.0-3 for installation.
+2023/09/04 18:09:45 Adding required dependency libtiff: Selecting version 4.5.1-1 for installation.
+2023/09/04 18:09:45 Adding required dependency libwebp: Selecting version 1.2.2-1 for installation.
+2023/09/04 18:09:45 Adding required dependency libxml2: Selecting version 2.9.10-5 for installation.
+2023/09/04 18:09:45 Adding required dependency msodbcsql: Selecting version 18.0-1 for installation.
+2023/09/04 18:09:45 Adding required dependency msvcrt2019: Selecting version 14.2-1 for installation.
+2023/09/04 18:09:45 Adding required dependency netcdf: Selecting version 4.9.2-2 for installation.
+2023/09/04 18:09:45 Adding required dependency ogdi: Selecting version 4.1.0-2 for installation.
+2023/09/04 18:09:45 Adding required dependency opencl: Selecting version 2.0.10-6 for installation.
+2023/09/04 18:09:45 Adding required dependency openjpeg: Selecting version 2.4.0-1 for installation.
+2023/09/04 18:09:45 Adding required dependency openssl: Selecting version 1.1.1v-1 for installation.
+2023/09/04 18:09:45 Adding required dependency poppler: Selecting version 23.07.0-1 for installation.
+2023/09/04 18:09:45 Adding required dependency proj-data: Selecting version 1.15-1 for installation.
+2023/09/04 18:09:45 Adding required dependency proj-runtime-data: Selecting version 9.3.0-1 for installation.
+2023/09/04 18:09:45 Adding required dependency proj93-runtime: Selecting version 9.3.0-1 for installation.
+2023/09/04 18:09:45 Adding required dependency qt5-libs: Selecting version 5.15.3-6 for installation.
+2023/09/04 18:09:45 Adding required dependency setup: Selecting version 1.1.2-3 for installation.
+2023/09/04 18:09:45 Adding required dependency sqlite3: Selecting version 3.41.1-1 for installation.
+2023/09/04 18:09:45 Adding required dependency szip: Selecting version 2.1.1-3 for installation.
+2023/09/04 18:09:45 Adding required dependency thrift: Selecting version 0.16.0-1 for installation.
+2023/09/04 18:09:45 Adding required dependency xerces-c: Selecting version 3.2.3-1 for installation.
+2023/09/04 18:09:45 Adding required dependency xz: Selecting version 5.2.5-2 for installation.
+2023/09/04 18:09:45 Adding required dependency zlib: Selecting version 1.2.12-2 for installation.
+2023/09/04 18:09:45 Adding required dependency zstd: Selecting version 1.4.5-10 for installation.
+2023/09/04 18:09:50 License file://C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/hdf5/hdf5-devel/hdf5-devel-1.14.0-1.txt successfully loaded.
+2023/09/04 18:10:00 License file://C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/szip/szip-devel/szip-devel-2.1.1-3.txt successfully loaded.
+2023/09/04 18:12:51 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/arrow-cpp/arrow-cpp-7.0.0-6.tar.bz2
+2023/09/04 18:12:56 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/base/base-1.0.0-20.tar.bz2
+2023/09/04 18:13:36 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/brotli/brotli-1.0.9-1.tar.bz2
+2023/09/04 18:13:50 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/cairo/cairo-1.17.2-7.tar.bz2
+2023/09/04 18:14:01 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/curl/curl-8.1.2-1.tar.bz2
+2023/09/04 18:14:05 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/curl/curl-ca-bundle/curl-ca-bundle-8.1.2-1.tar.bz2
+2023/09/04 18:14:07 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/expat/expat-2.2.10-4.tar.bz2
+2023/09/04 18:14:17 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/freetype/freetype-2.10.2-1.tar.bz2
+2023/09/04 18:14:20 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/freexl/freexl-2.0.0-2.tar.bz2
+2023/09/04 18:14:53 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/gdal/gdal-3.7.1-3.tar.bz2
+2023/09/04 18:19:05 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/gdal/gdal307-runtime/gdal307-runtime-3.7.1-3.tar.bz2
+2023/09/04 18:19:28 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/geos/geos-3.12.0-1.tar.bz2
+2023/09/04 18:19:36 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/hdf4/hdf4-4.2.16-1.tar.bz2
+2023/09/04 18:20:09 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/hdf5/hdf5-1.14.0-1.tar.bz2
+2023/09/04 18:25:23 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/icu/icu-67.1-4.tar.bz2
+2023/09/04 18:25:28 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/lerc/lerc-3.0-1.tar.bz2
+2023/09/04 18:25:48 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/libiconv/libiconv-1.16-1.tar.bz2
+2023/09/04 18:26:01 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/libjpeg-turbo/libjpeg-turbo-2.0.7-esr-1.tar.bz2
+2023/09/04 18:26:45 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/libjxl/libjxl-0.8.1-1.tar.bz2
+2023/09/04 18:27:37 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/libmysql/libmysql-8.0.21-1.tar.bz2
+2023/09/04 18:27:41 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/libpng/libpng-1.6.37-3.tar.bz2
+2023/09/04 18:28:09 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/libpq/libpq-15.2-1.tar.bz2
+2023/09/04 18:28:14 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/librttopo/librttopo-1.1.0-14.tar.bz2
+2023/09/04 18:30:47 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/libspatialite/libspatialite-5.1.0-3.tar.bz2
+2023/09/04 18:30:53 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/libtiff/libtiff-4.5.1-1.tar.bz2
+2023/09/04 18:31:00 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/libwebp/libwebp-1.2.2-1.tar.bz2
+2023/09/04 18:31:21 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/libxml2/libxml2-2.9.10-5.tar.bz2
+2023/09/04 18:32:23 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/msodbcsql/msodbcsql-18.0-1.tar.bz2
+2023/09/04 18:32:44 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/msvcrt2019/msvcrt2019-14.2-1.tar.bz2
+2023/09/04 18:32:56 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/netcdf/netcdf-4.9.2-2.tar.bz2
+2023/09/04 18:33:02 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/ogdi/ogdi-4.1.0-2.tar.bz2
+2023/09/04 18:33:04 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/opencl/opencl-2.0.10-6.tar.bz2
+2023/09/04 18:33:11 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/openjpeg/openjpeg-2.4.0-1.tar.bz2
+2023/09/04 18:33:59 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/openssl/openssl-1.1.1v-1.tar.bz2
+2023/09/04 18:34:36 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/poppler/poppler-23.07.0-1.tar.bz2
+2023/09/04 18:42:07 Download C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/proj/proj-data/proj-data-1.15-1.tar.bz2 wrong size (10428416 actual vs 731541027 expected)
+2023/09/04 18:43:05 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/proj/proj-runtime-data/proj-runtime-data-9.3.0-1.tar.bz2
+2023/09/04 18:44:01 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/proj/proj93-runtime/proj93-runtime-9.3.0-1.tar.bz2
+2023/09/04 18:50:58 Download C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/qt5/qt5-libs/qt5-libs-5.15.3-6.tar.bz2 wrong size (9134080 actual vs 97567309 expected)
+2023/09/04 18:50:58 connection error: 12029 fetching https://download.osgeo.org/osgeo4w/v2//x86_64/release/setup/setup-1.1.2-3.tar.bz2
+2023/09/04 18:50:58 connection error: 12029 fetching https://download.osgeo.org/osgeo4w/v2//x86_64/release/sqlite3/sqlite3-3.41.1-1.tar.bz2
+2023/09/04 18:50:58 connection error: 12029 fetching https://download.osgeo.org/osgeo4w/v2//x86_64/release/szip/szip-2.1.1-3.tar.bz2
+2023/09/04 18:50:58 connection error: 12029 fetching https://download.osgeo.org/osgeo4w/v2//x86_64/release/thrift/thrift-0.16.0-1.tar.bz2
+2023/09/04 18:50:58 connection error: 12029 fetching https://download.osgeo.org/osgeo4w/v2//x86_64/release/xerces-c/xerces-c-3.2.3-1.tar.bz2
+2023/09/04 18:50:59 connection error: 12029 fetching https://download.osgeo.org/osgeo4w/v2//x86_64/release/xz/xz-5.2.5-2.tar.bz2
+2023/09/04 18:50:59 connection error: 12029 fetching https://download.osgeo.org/osgeo4w/v2//x86_64/release/zlib/zlib-1.2.12-2.tar.bz2
+2023/09/04 18:50:59 connection error: 12029 fetching https://download.osgeo.org/osgeo4w/v2//x86_64/release/zstd/zstd-1.4.5-10.tar.bz2
+2023/09/04 18:50:59 mbox yesno: Download Incomplete.  Try again?
+2023/09/04 18:52:00 site: https://download.osgeo.org/osgeo4w/v2/
+2023/09/04 18:52:46 License file://C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/hdf5/hdf5-devel/hdf5-devel-1.14.0-1.txt successfully loaded.
+2023/09/04 18:52:53 License file://C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/szip/szip-devel/szip-devel-2.1.1-3.txt successfully loaded.
+2023/09/04 19:00:03 Download C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/proj/proj-data/proj-data-1.15-1.tar.bz2 wrong size (10461184 actual vs 731541027 expected)
+2023/09/04 19:09:55 Download C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/proj/proj-data/proj-data-1.15-1.tar.bz2 wrong size (19439616 actual vs 731541027 expected)
+2023/09/04 19:42:38 Download C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/qt5/qt5-libs/qt5-libs-5.15.3-6.tar.bz2 wrong size (79077376 actual vs 97567309 expected)
+2023/09/04 20:26:53 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/qt5/qt5-libs/qt5-libs-5.15.3-6.tar.bz2
+2023/09/04 20:27:05 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/setup/setup-1.1.2-3.tar.bz2
+2023/09/04 20:27:27 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/sqlite3/sqlite3-3.41.1-1.tar.bz2
+2023/09/04 20:27:27 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/szip/szip-2.1.1-3.tar.bz2
+2023/09/04 20:27:35 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/thrift/thrift-0.16.0-1.tar.bz2
+2023/09/04 20:27:51 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/xerces-c/xerces-c-3.2.3-1.tar.bz2
+2023/09/04 20:27:53 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/xz/xz-5.2.5-2.tar.bz2
+2023/09/04 20:27:55 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/zlib/zlib-1.2.12-2.tar.bz2
+2023/09/04 20:28:04 Downloaded C:\Users\Tony\AppData\Local\Temp/https%3a%2f%2fdownload.osgeo.org%2fosgeo4w%2fv2%2f/x86_64/release/zstd/zstd-1.4.5-10.tar.bz2
+2023/09/04 20:28:04 mbox yesno: Download Incomplete.  Try again?
+2023/09/04 20:28:28 Ending OSGeo4W install

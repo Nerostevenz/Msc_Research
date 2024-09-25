@@ -1,0 +1,316 @@
+{% load crispy_forms_tags %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <title>Home</title>
+    <!-- Bootstrap core CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" href="{% static 'CADASTRE/css/fontawesome.css' %}">
+    <link rel="stylesheet" href="{% static 'CADASTRE/css/templatemo-574-mexant.css' %}">
+    <link rel="stylesheet" href="{% static 'CADASTRE/css/owl.css' %}">
+    <link rel="stylesheet" href="{% static 'CADASTRE/css/animate.css' %}">
+    <link rel="stylesheet" href="{% static 'CADASTRE/css/swiper-bundle.min.css' %}">
+    <style>
+        .content-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .query-plans-container {
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 5px;
+            padding: 40px;
+            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+        .wide-input {
+            width: 100%;
+            font-weight: bold;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .green-button {
+            background-color: #43ba7f;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            display: inline-block;
+            cursor: pointer;
+        }
+        .green-button:hover {
+            background-color: #2e8e5f;
+        }
+        .coordinate { margin-bottom: 20px; }
+        .result-card {
+            background-color: #dde6f0;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 20px;
+        }
+
+        .result-card h3 {
+            margin-top: 0;
+        }
+
+        .result-card p {
+            margin: 0;
+        }
+        .copy-icon {
+            cursor: pointer;
+            margin-left: 5px;
+            font-size: 0.5em;  /* Make the icon smaller */
+            color: #007bff;
+        }
+
+        .copy-icon:hover {
+            color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-area header-sticky">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="main-nav">
+                        <a href="{% url 'home' %}" class="logo">
+                            <img src="{% static 'CADASTRE/images/logo.png' %}" alt="">
+                        </a>
+                        <ul class="nav">
+                            <li class="scroll-to-section"><a href="{% url 'home' %}" class="active">Home</a></li>
+                            <li class="has-sub">
+                                <a href="javascript:void(0)">Explore</a>
+                                <ul class="sub-menu">
+                                    <li><a href="{% url 'profile' %}">Profile</a></li>
+                                    <li><a href="{% url 'query_plan' %}">Query Pillar</a></li>
+                                    <li><a href="{% url 'add_plan' %}">Submit Plan</a></li>
+                                    <li><a href="{% url 'search_surveyors' %}">Find Surveyor</a></li>
+                                    <li><a href="{% url 'check_coordinates' %}">Land Check</a></li>
+                                    <li><a href="{% url 'login' %}">Logout</a></li>
+                                </ul>
+                            </li>
+                            <li class="scroll-to-section"><a href="{% url 'contact_us' %}">Contact Us</a></li>
+                        </ul>
+                        <a class='menu-trigger'>
+                            <span>Menu</span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="page-heading">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="header-text">
+                        <h2>Converter</h2>
+                        <div class="div-dec"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <section class="query-plans-section">
+        <div class="query-plans-container">
+            {% block content %}
+            <div class="container mt-5">
+                <h2>Coordinate Converter</h2>
+                <form method="post" onsubmit="return validateForm()">
+                    {% csrf_token %}
+                    <label for="conversion_type">Conversion Type:</label>
+                    <select id="conversion_type" name="conversion_type" onchange="toggleConversionFields()">
+                        <option value="geographic_to_utm" {% if form.data.conversion_type == 'geographic_to_utm' %}selected{% endif %}>Geographic to UTM</option>
+                        <option value="utm_to_geographic" {% if form.data.conversion_type == 'utm_to_geographic' %}selected{% endif %}>UTM to Geographic</option>
+                    </select><br><br>
+                    <div id="geographic_fields" style="display: {% if form.data.conversion_type == 'geographic_to_utm' or not form.data.conversion_type %}block{% else %}none{% endif %};">
+                        {{ form.lat_deg.label_tag }} {{ form.lat_deg }}
+                        {{ form.lat_min.label_tag }} {{ form.lat_min }}<br><br>
+                        {{ form.lon_deg.label_tag }} {{ form.lon_deg }}
+                        {{ form.lon_min.label_tag }} {{ form.lon_min }}<br><br>
+                        {{ form.utm_zone.label_tag }} {{ form.utm_zone }}<br><br>
+                        {{ form.hemisphere.label_tag }} {{ form.hemisphere }}<br><br>
+                    </div>
+                    <div id="utm_fields" style="display: {% if form.data.conversion_type == 'utm_to_geographic' %}block{% else %}none{% endif %};">
+                        {{ form.utm_x.label_tag }} {{ form.utm_x }}<br><br>
+                        {{ form.utm_y.label_tag }} {{ form.utm_y }}<br><br>
+                        {{ form.utm_zone.label_tag }} {{ form.utm_zone }}<br><br>
+                        {{ form.hemisphere.label_tag }} {{ form.hemisphere }}<br><br>
+                    </div>
+                    <button type="submit" class="green-button">Convert</button>
+                </form>
+            
+                {% if conversion_type == 'geographic_to_utm' and utm_x and utm_y %}
+                <div class="result-card">
+                    <h3>UTM Coordinates:</h3>
+                    <p>UTM X: {{ utm_x }} <i class="fas fa-copy copy-icon" onclick="copyToClipboard('{{ utm_x }}')"></i></p>
+                    <p>UTM Y: {{ utm_y }} <i class="fas fa-copy copy-icon" onclick="copyToClipboard('{{ utm_y }}')"></i></p>
+                </div>
+                {% elif conversion_type == 'utm_to_geographic' and latitude and longitude %}
+                <div class="result-card">
+                    <h3>Geographic Coordinates:</h3>
+                    <p>Latitude: {{ latitude }} ({{ lat_deg }}°{{ lat_min }}') <i class="fas fa-copy copy-icon" onclick="copyToClipboard('{{ latitude }}')"></i></p>
+                    <p>Longitude: {{ longitude }} ({{ lon_deg }}°{{ lon_min }}') <i class="fas fa-copy copy-icon" onclick="copyToClipboard('{{ longitude }}')"></i></p>
+                </div>
+                {% endif %}
+            </div>
+            
+            <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+            <script>
+                function toggleConversionFields() {
+                    var conversionType = document.getElementById('conversion_type').value;
+                    if (conversionType === 'geographic_to_utm') {
+                        document.getElementById('geographic_fields').style.display = 'block';
+                        document.getElementById('utm_fields').style.display = 'none';
+                    } else if (conversionType === 'utm_to_geographic') {
+                        document.getElementById('geographic_fields').style.display = 'none';
+                        document.getElementById('utm_fields').style.display = 'block';
+                    }
+                }
+            
+                function copyToClipboard(text) {
+                    var tempInput = document.createElement('input');
+                    tempInput.style.position = 'absolute';
+                    tempInput.style.left = '-9999px';
+                    tempInput.value = text;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                    alert('Copied to clipboard: ' + text);
+                }
+                
+                function validateForm() {
+                    var conversionType = document.getElementById('conversion_type').value;
+                    var utmZone = document.getElementById('utm_zone').value;
+                    if ((conversionType === 'geographic_to_utm' || conversionType === 'utm_to_geographic') && !utmZone) {
+                        alert('Please enter the UTM Zone.');
+                        return false; // Prevent form submission
+                    }
+                    return true; // Allow form submission
+                }
+
+                document.addEventListener("DOMContentLoaded", function() {
+                    toggleConversionFields();
+                    document.getElementById('conversion_type').addEventListener('change', toggleConversionFields);
+                });
+            </script>    
+            {% endblock %}
+            
+            
+        </div>
+    </section>
+    <section class="partners">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-2 col-sm-4 col-6">
+                    <div class="item">
+                        <img src="{% static 'CADASTRE/images/nis.png' %}" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-sm-4 col-6">
+                    <div class="item">
+                        <img src="assets/images/client-01.png" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-sm-4 col-6">
+                    <div class="item">
+                        <img src="assets/images/client-01.png" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-sm-4 col-6">
+                    <div class="item">
+                        <img src="assets/images/client-01.png" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-sm-4 col-6">
+                    <div class="item">
+                        <img src="assets/images/client-01.png" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-2 col-sm-4 col-6">
+                    <div class="item">
+                        <img src="assets/images/client-01.png" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="mt-auto">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <p>Copyright © 2022 Land Information
+                    <br>Designed by <a title="CSS Templates" rel="sponsored" href="https://templatemo.com" target="_blank">TemplateMo</a> Distributed By <a title="CSS Templates" rel="sponsored" href="https://themewagons.com" target="_blank">ThemeWagon</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="{% static 'CADASTRE/js/jquery.min.js' %}"></script>
+    <script src="{% static 'CADASTRE/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'CADASTRE/js/isotope.min.js' %}"></script>
+    <script src="{% static 'CADASTRE/js/owl-carousel.js' %}"></script>
+    <script src="{% static 'CADASTRE/js/tabs.js' %}"></script>
+    <script src="{% static 'CADASTRE/js/swiper.js' %}"></script>
+    <script src="{% static 'CADASTRE/js/custom.js' %}"></script>
+    <script>
+        var interleaveOffset = 0.5;
+        var swiperOptions = {
+            loop: true,
+            speed: 1000,
+            grabCursor: true,
+            watchSlidesProgress: true,
+            mousewheelControl: true,
+            keyboardControl: true,
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev"
+            },
+            on: {
+                progress: function() {
+                    var swiper = this;
+                    for (var i = 0; i < swiper.slides.length; i++) {
+                        var slideProgress = swiper.slides[i].progress;
+                        var innerOffset = swiper.width * interleaveOffset;
+                        var innerTranslate = slideProgress * innerOffset;
+                        swiper.slides[i].querySelector(".slide-inner").style.transform =
+                            "translate3d(" + innerTranslate + "px, 0, 0)";
+                    }
+                },
+                touchStart: function() {
+                    var swiper = this;
+                    for (var i = 0; i < swiper.slides.length; i++) {
+                        swiper.slides[i].style.transition = "";
+                    }
+                },
+                setTransition: function(speed) {
+                    var swiper = this;
+                    for (var i = 0; i < swiper.slides.length; i++) {
+                        swiper.slides[i].style.transition = speed + "ms";
+                        swiper.slides[i].querySelector(".slide-inner").style.transition =
+                            speed + "ms";
+                    }
+                }
+            }
+        };
+        var swiper = new Swiper(".swiper-container", swiperOptions);
+    </script>
+</body>
+</html>
