@@ -1,1 +1,1 @@
-web: gunicorn VICTOR.wsgi
+web: gunicorn VICTOR.wsgi --timeout 60
