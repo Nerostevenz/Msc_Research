@@ -192,7 +192,6 @@ STATIC_ROOT =os.path.join(BASE_DIR, 'staticfiles')
 STATIC_URL = '/static/'
 STATICFILES_DIR = (os.path.join(BASE_DIR, 'static'),)
 
-GDAL_LIBRARY_PATH = os.getenv('GDAL_LIBRARY_PATH', '/app/.heroku/vendor/lib/libgdal.so')
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
