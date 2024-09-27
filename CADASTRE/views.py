@@ -34,7 +34,6 @@ from .models import Plan, Coordinate
 def add_plan(request):
     if request.method == 'POST':
         try:
-            # Get data from the form and create the Plan and Coordinate objects
             plannumber = request.POST.get('plannumber')
             area = request.POST.get('area')
             location = request.POST.get('location')
@@ -42,41 +41,26 @@ def add_plan(request):
             coordinatesystem = request.POST.get('coordinatesystem')
             date = request.POST.get('date')
             num_coordinates = int(request.POST.get('num_coordinates'))
-
-            # Create the plan object
             plan = Plan(plannumber=plannumber, area=area, location=location,
                         surveyor=surveyor, coordinatesystem=coordinatesystem, date=date)
             plan.save()
-
-            # Get the current user
             user = request.user
-
-            # Create the coordinate objects
-            coordinates_data = []  # List to store the coordinates for plotting
+            coordinates_data = []  
             for i in range(num_coordinates):
                 pillarnumber = request.POST.getlist('pillarnumber[]')[i]
                 eastings = float(request.POST.getlist('eastings[]')[i])  # Convert to float
-                northings = float(request.POST.getlist('northings[]')[i])  # Convert to float
-
-                # Convert UTM coordinates (eastings and northings) to latitude and longitude
+                northings = float(request.POST.getlist('northings[]')[i])  
                 utm_zone_number = 32  
                 p = pyproj.Proj(proj='utm', zone=utm_zone_number, ellps='clrk80', datum='NAD83')
                 lon, lat = p(eastings, northings, inverse=True)
-
-                # Create the Coordinate object with the user information
                 coord = Coordinate(plan=plan, user=user, pillarnumber=pillarnumber, eastings=eastings, northings=northings,
                                    latitude=lat, longitude=lon)
                 coord.save()
-
-                # Append the coordinate data for plotting
                 coordinates_data.append({'pillarnumber': pillarnumber, 'lat': lat, 'lon': lon})
-
-            # Redirect to a view that displays the map with the plotted coordinates
             return redirect('display_map', plannumber=plannumber) 
         except (IntegrityError, ValueError) as e:
             error_message = str(e)
             return render(request, 'add_plan.html', {'error_message': error_message})
-
     return render(request, 'add_plan.html')
 
 
@@ -181,31 +165,24 @@ def update_profile(request):
         profile_form = ProfileUpdateForm(request.POST, request.FILES, instance=request.user.profile)
         
         if user_form.is_valid() and profile_form.is_valid():
-            user_form.save()
-            
+            user_form.save() 
             profile = profile_form.save(commit=False)
             profile.user = request.user
-
-            # Geocode the address and populate latitude and longitude
             geolocator = Photon(user_agent="myGeocoder")
             location = geolocator.geocode(profile.address)
             if location:
                 profile.latitude = location.latitude
                 profile.longitude = location.longitude
-
             profile.save()
-            
             messages.success(request, 'Your profile has been updated!')
             return redirect('profile')
     else:
         user_form = UserUpdateForm(instance=request.user)
         profile_form = ProfileUpdateForm(instance=request.user.profile)
-    
     context = {
         'user_form': user_form,
         'profile_form': profile_form
     }
-
     return render(request, 'update_profile.html', context)
 
 @login_required
@@ -375,7 +352,7 @@ def check_coordinates(request):
             x3 = float(request.POST.get('x3'))
             y3 = float(request.POST.get('y3'))
         except (TypeError, ValueError):
-            return render(request, 'cadastre/check_coordinates.html', {'result': 'Invalid coordinates'})
+            return render(request, 'check_coordinates.html', {'result': 'Invalid coordinates'})
 
         # Create Point objects using UTM coordinates
         point1 = Point(x1, y1, srid=32632)  # Ensure the SRID matches the UTM zone
@@ -393,6 +370,6 @@ def check_coordinates(request):
                 result = 'Government owned'
                 break
 
-    return render(request, 'cadastre/check_coordinates.html', {'result': result})
+    return render(request, 'check_coordinates.html', {'result': result})
 
 
