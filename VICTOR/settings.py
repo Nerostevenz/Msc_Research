@@ -192,7 +192,7 @@ USE_TZ = True
 STATIC_ROOT =os.path.join(BASE_DIR, 'staticfiles')
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, 'static'),  # Path to your static files
+    os.path.join(BASE_DIR, 'CADASTRE', 'static', 'cadastre'),  # Path to your static files
 ]
 
 # Default primary key field type
