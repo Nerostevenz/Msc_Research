@@ -6,7 +6,9 @@ from .views import download_csv
 urlpatterns = [
   path('register/', register_views.register, name='register'),
   path('', register_views.authenticate, name='authenticate'),
+  path('confirm-email/', register_views.confirm_email, name='confirm_email'),
   path('register/<str:registration_number>/', register_views.register_with_number, name='register_with_number'),
+  path('activate/<uidb64>/<token>/', register_views.activate, name='activate'),
   path('home/', views.home, name='home'),
   path('query_plan/', views.query_plan, name='query_plan'),
   path('query_result/', views.query_result, name='query_result'),

@@ -24,4 +24,5 @@ urlpatterns = [
     path('login/', register_views.loginPage, name='login'),
     path('',  register_views.authenticate_view, name='authenticate'),
     path('', include('CADASTRE.urls')),  # Replace 'CADASTRE' with the actual app name
+    path('activate/<uidb64>/<token>/', register_views.activate, name='activate'),
 ]

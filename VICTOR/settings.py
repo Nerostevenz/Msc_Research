@@ -33,7 +33,7 @@ SECRET_KEY = 'django-insecure-oet1d0fk_@d70^4_b)3^u12iu^1xeoqj^!85$e0o1!xp_jggka
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['cadastre.herokuapp.com']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1','cadastre.herokuapp.com']
 
 
 # Application definition
@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sites',
     'CADASTRE.apps.CadastreConfig',
     'register.apps.RegisterConfig',
     'crispy_bootstrap4',
@@ -101,6 +102,7 @@ WSGI_APPLICATION = 'VICTOR.wsgi.application'
 # Add these at the top of your settings.py
 from os import getenv
 from decouple import config
+
 
 ''''
 DATABASES = {
@@ -204,3 +206,19 @@ LOGIN_REDIRECT_URL = "home"
 
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 MEDIA_URL = '/media/'
+
+
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_FROM = 'Ibomlandinfo'
+EMAIL_HOST_USER = 'ibomlandinfo@gmail.com'
+EMAIL_HOST_PASSWORD = 'ydopohopxtzlajrn'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+
+PASSWORD_RESET_TIMEOUT = 14400
+
+
+
+SITE_ID = 1
