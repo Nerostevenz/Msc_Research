@@ -33,7 +33,7 @@ SECRET_KEY = 'django-insecure-oet1d0fk_@d70^4_b)3^u12iu^1xeoqj^!85$e0o1!xp_jggka
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1','cadastre.herokuapp.com']
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -221,4 +221,4 @@ PASSWORD_RESET_TIMEOUT = 14400
 
 
 
-SITE_ID = 1
+SITE_ID = 4

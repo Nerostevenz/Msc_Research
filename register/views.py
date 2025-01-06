@@ -42,6 +42,13 @@ def authenticate_view(request):
 
 from django.core.mail import EmailMessage
 
+from django.contrib.sites.shortcuts import get_current_site
+from django.utils.encoding import force_bytes
+from django.utils.http import urlsafe_base64_encode
+from django.template.loader import render_to_string
+from django.core.mail import EmailMessage
+from .tokens import account_activation_token  # Assuming this import exists in your project
+
 def register_with_number(request, registration_number):
     if request.method == 'POST':
         form = UserRegisterForm(request.POST)
@@ -49,6 +56,9 @@ def register_with_number(request, registration_number):
             user = form.save(commit=False)
             user.is_active = False  # Deactivate the account until email confirmation
             user.save()
+
+            # Create a profile for the user
+            Profile.objects.create(user=user)
 
             # Generate email with activation link
             current_site = get_current_site(request)
