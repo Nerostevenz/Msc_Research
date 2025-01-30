@@ -105,93 +105,149 @@
     </div>
     <section class="query-plans-section">
         <div class="query-plans-container">
-          {% block content %}
-          <div class="container mt-5">
-            <div class="row justify-content-center">
-              <div class="col-md-8">
-                {% if error_message %}
-                <div class="alert alert-danger">{{ error_message }}</div>
-                {% endif %}
-                <form method="post" class="mb-4">
-                  {% csrf_token %}
-                  {{ form|crispy }}
-                  <div class="mb-3">
-                    <label for="plannumber" class="form-label">Plan Number:</label>
-                    <input type="text" name="plannumber" class="form-control" placeholder="Enter the plan number" required>
-                  </div>
-                  <div class="row mb-3">
-                    <div class="col-md-6">
-                      <label for="area" class="form-label">Area:</label>
-                      <input type="text" name="area" class="form-control" placeholder="Enter the area">
+            {% block content %}
+            <div class="container mt-5">
+              <div class="row justify-content-center">
+                <div class="col-md-8">
+                  {% if error_message %}
+                  <div class="alert alert-danger">{{ error_message }}</div>
+                  {% endif %}
+                  <form method="post" id="addPlanForm" class="mb-4">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    
+                    <div class="mb-3">
+                      <label for="plannumber" class="form-label">Plan Number:</label>
+                      <input type="text" name="plannumber" class="form-control" placeholder="Enter the plan number" required>
+                      <div class="invalid-feedback">Plan Number is required.</div>
                     </div>
-                    <div class="col-md-6">
-                      <label for="location" class="form-label">Location:</label>
-                      <input type="text" name="location" class="form-control" placeholder="Enter the location">
+                    
+                    <div class="row mb-3">
+                      <div class="col-md-6">
+                        <label for="area" class="form-label">Area:</label>
+                        <input type="text" name="area" class="form-control" placeholder="Enter the area">
+                        <div class="invalid-feedback">Please enter a valid area.</div>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="location" class="form-label">Location:</label>
+                        <input type="text" name="location" class="form-control" placeholder="Enter the location">
+                        <div class="invalid-feedback">Location is required.</div>
+                      </div>
                     </div>
-                  </div>
-                  <div class="mb-3">
-                    <label for="surveyor" class="form-label">Surveyor:</label>
-                    <input type="text" name="surveyor" class="form-control" placeholder="Enter the surveyor's name">
-                  </div>
-                  <div class="mb-3">
-                    <label for="coordinatesystem" class="form-label">Coordinate System:</label>
-                    <input type="text" name="coordinatesystem" class="form-control" placeholder="Enter the coordinate system">
-                  </div>
-                  <div class="mb-3">
-                    <label for="date" class="form-label">Date:</label>
-                    <input type="date" name="date" class="form-control">
-                  </div>
-                  <div class="mb-3">
-                    <label for="num_coordinates" class="form-label">Number of Coordinates:</label>
-                    <input type="number" name="num_coordinates" id="num_coordinates" class="form-control" min="1" value="1" required>
-                  </div>
-                  <div id="coordinates">
-                    <h3>Coordinates:</h3>
-                    <div class="coordinate">
-                      <label for="pillarnumber">Pillar Number:</label>
-                      <input type="text" name="pillarnumber[]" class="form-control" placeholder="Enter pillar number"><br>
-                      <label for="eastings">Eastings:</label>
-                      <input type="text" name="eastings[]" class="form-control" placeholder="Enter eastings"><br>
-                      <label for="northings">Northings:</label>
-                      <input type="text" name="northings[]" class="form-control" placeholder="Enter northings"><br>
+                    
+                    <div class="mb-3">
+                      <label for="surveyor" class="form-label">Surveyor:</label>
+                      <input type="text" name="surveyor" class="form-control" placeholder="Enter the surveyor's name">
+                      <div class="invalid-feedback">Surveyor name is required.</div>
                     </div>
-                  </div>
-                  <button type="button" id="addCoordinateButton" class="btn btn-secondary">Add Coordinate</button>
-                  <button type="submit" class="btn btn-primary mt-3">Add Plan</button>
-                </form>
+                    
+                    <div class="mb-3">
+                      <label for="coordinatesystem" class="form-label">Coordinate System:</label>
+                      <input type="text" name="coordinatesystem" class="form-control" placeholder="Enter the coordinate system">
+                      <div class="invalid-feedback">Coordinate System is required.</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                      <label for="date" class="form-label">Date:</label>
+                      <input type="date" name="date" class="form-control" required>
+                      <div class="invalid-feedback">Please enter a valid date.</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                      <label for="num_coordinates" class="form-label">Number of Coordinates:</label>
+                      <input type="number" name="num_coordinates" id="num_coordinates" class="form-control" min="1" value="1" required>
+                      <div class="invalid-feedback">Number of coordinates must be at least 1.</div>
+                    </div>
+                    
+                    <div id="coordinates">
+                      <h3>Coordinates:</h3>
+                      <div class="coordinate">
+                        <label for="pillarnumber">Pillar Number:</label>
+                        <input type="text" name="pillarnumber[]" class="form-control" placeholder="Enter pillar number" required>
+                        <div class="invalid-feedback">Pillar Number is required.</div><br>
+                        
+                        <label for="eastings">Eastings:</label>
+                        <input type="text" name="eastings[]" class="form-control" placeholder="Enter eastings" required>
+                        <div class="invalid-feedback">Eastings must be a valid number.</div><br>
+                        
+                        <label for="northings">Northings:</label>
+                        <input type="text" name="northings[]" class="form-control" placeholder="Enter northings" required>
+                        <div class="invalid-feedback">Northings must be a valid number.</div><br>
+                      </div>
+                    </div>
+                    
+                    <button type="button" id="addCoordinateButton" class="btn btn-secondary">Add Coordinate</button>
+                    <button type="submit" class="btn btn-primary mt-3">Add Plan</button>
+                  </form>
+                </div>
               </div>
             </div>
-          </div>
-          
-          <script>
-          const numCoordinatesInput = document.getElementById('num_coordinates');
-          const coordinatesDiv = document.getElementById('coordinates');
-          const addCoordinateButton = document.getElementById('addCoordinateButton');
-          
-          addCoordinateButton.addEventListener('click', () => {
-            const numCoordinates = coordinatesDiv.querySelectorAll('.coordinate').length;
-          
-            if (numCoordinates >= numCoordinatesInput.valueAsNumber) {
-              alert('Maximum number of coordinates reached');
-              return;
-            }
-          
-            const coordinateInputs = `
-              <div class="coordinate">
-                <h3>Coordinate ${numCoordinates + 1}</h3>
-                <label for="pillarnumber">Pillar Number:</label>
-                <input type="text" name="pillarnumber[]" class="form-control" placeholder="Enter pillar number"><br>
-                <label for="eastings">Eastings:</label>
-                <input type="text" name="eastings[]" class="form-control" placeholder="Enter eastings"><br>
-                <label for="northings">Northings:</label>
-                <input type="text" name="northings[]" class="form-control" placeholder="Enter northings"><br>
-              </div>
-            `;
-          
-            coordinatesDiv.insertAdjacentHTML('beforeend', coordinateInputs);
-          });
-          </script>
-          {% endblock %}
+            
+            <script>
+              const numCoordinatesInput = document.getElementById('num_coordinates');
+              const coordinatesDiv = document.getElementById('coordinates');
+              const addCoordinateButton = document.getElementById('addCoordinateButton');
+              const addPlanForm = document.getElementById('addPlanForm');
+            
+              // Add Coordinate Button Functionality
+              addCoordinateButton.addEventListener('click', () => {
+                const numCoordinates = coordinatesDiv.querySelectorAll('.coordinate').length;
+            
+                if (numCoordinates >= numCoordinatesInput.valueAsNumber) {
+                  alert('Maximum number of coordinates reached');
+                  return;
+                }
+            
+                const coordinateInputs = `
+                  <div class="coordinate">
+                    <h3>Coordinate ${numCoordinates + 1}</h3>
+                    <label for="pillarnumber">Pillar Number:</label>
+                    <input type="text" name="pillarnumber[]" class="form-control" placeholder="Enter pillar number" required>
+                    <div class="invalid-feedback">Pillar Number is required.</div><br>
+                    
+                    <label for="eastings">Eastings:</label>
+                    <input type="text" name="eastings[]" class="form-control" placeholder="Enter eastings" required>
+                    <div class="invalid-feedback">Eastings must be a valid number.</div><br>
+                    
+                    <label for="northings">Northings:</label>
+                    <input type="text" name="northings[]" class="form-control" placeholder="Enter northings" required>
+                    <div class="invalid-feedback">Northings must be a valid number.</div><br>
+                  </div>
+                `;
+            
+                coordinatesDiv.insertAdjacentHTML('beforeend', coordinateInputs);
+              });
+            
+              // Form Validation
+              addPlanForm.addEventListener('submit', function (event) {
+                const inputs = this.querySelectorAll('input');
+                let isValid = true;
+            
+                inputs.forEach((input) => {
+                  if (!input.value.trim()) {
+                    input.classList.add('is-invalid');
+                    isValid = false;
+                  } else {
+                    input.classList.remove('is-invalid');
+                  }
+            
+                  // Additional validation for specific fields
+                  if (input.name === 'eastings[]' || input.name === 'northings[]') {
+                    if (isNaN(input.value)) {
+                      input.classList.add('is-invalid');
+                      isValid = false;
+                    }
+                  }
+                });
+            
+                if (!isValid) {
+                  event.preventDefault();
+                  alert('Please correct the errors in the form.');
+                }
+              });
+            </script>
+            {% endblock %}
+            
         </div>
     </section>
     <section class="partners">

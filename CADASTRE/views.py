@@ -229,80 +229,98 @@ from .forms import YourForm  # Import the form class
 
 def convert_coordinates(request):
     context = {}
-    form = YourForm()  # Instantiate the form
+    form = YourForm()
 
     if request.method == 'POST':
-        form = YourForm(request.POST)  # Bind POST data to the form
+        form = YourForm(request.POST)
         if form.is_valid():
             conversion_type = form.cleaned_data['conversion_type']
 
-            if conversion_type == 'geographic_to_utm':
-                lat_deg = form.cleaned_data['lat_deg']
-                lat_min = form.cleaned_data['lat_min']
-                lon_deg = form.cleaned_data['lon_deg']
-                lon_min = form.cleaned_data['lon_min']
-                utm_zone = form.cleaned_data['utm_zone']
-                hemisphere = form.cleaned_data['hemisphere']
+            try:
+                if conversion_type == 'geographic_to_utm':
+                    # Retrieve form data
+                    lat_deg = form.cleaned_data['lat_deg']
+                    lat_min = form.cleaned_data['lat_min']
+                    lon_deg = form.cleaned_data['lon_deg']
+                    lon_min = form.cleaned_data['lon_min']
+                    hemisphere = form.cleaned_data['hemisphere']
 
-                lat = dm_to_dd(lat_deg, lat_min)
-                lon = dm_to_dd(lon_deg, lon_min)
+                    if None in (lat_deg, lat_min, lon_deg, lon_min):
+                        raise ValueError("Latitude and Longitude values are required for Geographic to UTM conversion.")
 
-                if hemisphere == 'S':
-                    lat = -lat
-                if lon_deg < 0:
-                    lon = -lon
+                    # Convert Degrees and Minutes to Decimal Degrees
+                    lat = dm_to_dd(lat_deg, lat_min)
+                    lon = dm_to_dd(lon_deg, lon_min)
 
-                lon = (lon + 180) % 360 - 180
-                utm_zone = (int((lon + 180) / 6) % 60) + 1
+                    # Adjust latitude for Southern Hemisphere
+                    if hemisphere == 'S':
+                        lat = -lat
 
-                utm = Proj(proj='utm', zone=utm_zone, ellps='WGS84')
-                utm_x, utm_y = utm(lon, lat)
+                    # Calculate UTM zone
+                    utm_zone = int((lon + 180) // 6) + 1
+                    if not (1 <= utm_zone <= 60):
+                        raise ValueError(f"Invalid UTM zone calculated: {utm_zone}")
 
-                context = {
-                    'conversion_type': conversion_type,
-                    'lat_deg': lat_deg,
-                    'lat_min': lat_min,
-                    'lon_deg': lon_deg,
-                    'lon_min': lon_min,
-                    'utm_zone': utm_zone,
-                    'hemisphere': hemisphere,
-                    'utm_x': utm_x,
-                    'utm_y': utm_y,
-                    'form': form
-                }
+                    # Convert to UTM
+                    utm = Proj(proj='utm', zone=utm_zone, ellps='WGS84')
+                    utm_x, utm_y = utm(lon, lat)
 
-            elif conversion_type == 'utm_to_geographic':
-                utm_x = form.cleaned_data['utm_x']
-                utm_y = form.cleaned_data['utm_y']
-                utm_zone = form.cleaned_data['utm_zone']
-                hemisphere = form.cleaned_data['hemisphere']
+                    context = {
+                        'conversion_type': conversion_type,
+                        'lat_deg': lat_deg,
+                        'lat_min': lat_min,
+                        'lon_deg': lon_deg,
+                        'lon_min': lon_min,
+                        'hemisphere': hemisphere,
+                        'utm_zone': utm_zone,
+                        'utm_x': utm_x,
+                        'utm_y': utm_y,
+                        'form': form
+                    }
 
-                utm = Proj(proj='utm', zone=utm_zone, ellps='WGS84')
-                lon, lat = utm(utm_x, utm_y, inverse=True)
+                elif conversion_type == 'utm_to_geographic':
+                    # Retrieve form data
+                    utm_x = form.cleaned_data['utm_x']
+                    utm_y = form.cleaned_data['utm_y']
+                    utm_zone = form.cleaned_data['utm_zone']
+                    hemisphere = form.cleaned_data['hemisphere']
 
-                if hemisphere == 'S':
-                    lat = -lat
+                    if None in (utm_x, utm_y, utm_zone):
+                        raise ValueError("UTM X, UTM Y, and UTM zone values are required for UTM to Geographic conversion.")
 
-                lat_deg, lat_min = dd_to_dm(abs(lat))
-                lon_deg, lon_min = dd_to_dm(abs(lon))
+                    # Convert to Geographic Coordinates
+                    utm = Proj(proj='utm', zone=utm_zone, ellps='WGS84')
+                    lon, lat = utm(utm_x, utm_y, inverse=True)
 
-                context = {
-                    'conversion_type': conversion_type,
-                    'utm_x': utm_x,
-                    'utm_y': utm_y,
-                    'utm_zone': utm_zone,
-                    'hemisphere': hemisphere,
-                    'lat_deg': lat_deg,
-                    'lat_min': lat_min,
-                    'lon_deg': lon_deg,
-                    'lon_min': lon_min,
-                    'latitude': lat,
-                    'longitude': lon,
-                    'form': form
-                }
+                    # Adjust latitude for Southern Hemisphere
+                    if hemisphere == 'S':
+                        lat = -lat
+
+                    # Convert Decimal Degrees to Degrees and Minutes
+                    lat_deg, lat_min = dd_to_dm(abs(lat))
+                    lon_deg, lon_min = dd_to_dm(abs(lon))
+
+                    context = {
+                        'conversion_type': conversion_type,
+                        'utm_x': utm_x,
+                        'utm_y': utm_y,
+                        'utm_zone': utm_zone,
+                        'hemisphere': hemisphere,
+                        'lat_deg': lat_deg,
+                        'lat_min': lat_min,
+                        'lon_deg': lon_deg,
+                        'lon_min': lon_min,
+                        'latitude': lat,
+                        'longitude': lon,
+                        'form': form
+                    }
+
+            except Exception as e:
+                form.add_error(None, f"Error during conversion: {str(e)}")
 
     context['form'] = form
     return render(request, 'convert_coordinates.html', context)
+
 
 
 @login_required

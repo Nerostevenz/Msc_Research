@@ -5,12 +5,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <title>Home</title>
     <!-- Bootstrap core CSS -->
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
     <!-- Additional CSS Files -->
     <link rel="stylesheet" href="{% static 'CADASTRE/css/fontawesome.css' %}">
     <link rel="stylesheet" href="{% static 'CADASTRE/css/templatemo-574-mexant.css' %}">
@@ -55,8 +54,9 @@
         .green-button:hover {
             background-color: #2e8e5f;
         }
-        .coordinate { margin-bottom: 20px; }
+        .coordinate { margin-bottom: 20px; }  
     </style>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
 </head>
 <body>
     <header class="header-area header-sticky">

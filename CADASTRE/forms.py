@@ -30,19 +30,59 @@ class SearchForm(forms.Form):
     search_query = forms.CharField(label='Search', max_length=100)
 
 
+from django import forms
+
 class YourForm(forms.Form):
-    conversion_type = forms.ChoiceField(label='Conversion Type', required=True, choices=[('geographic_to_utm', 'Geographic to UTM'), ('utm_to_geographic', 'UTM to Geographic')])
-    lat_deg = forms.DecimalField(label='Latitude Degrees', required=False, widget=forms.NumberInput(attrs={'placeholder': 'Degrees', 'id': 'lat_deg'}))
-    lat_min = forms.DecimalField(label='Latitude Minutes', required=False, widget=forms.NumberInput(attrs={'placeholder': 'Minutes', 'id': 'lat_min'}))
-    lon_deg = forms.DecimalField(label='Longitude Degrees', required=False, widget=forms.NumberInput(attrs={'placeholder': 'Degrees', 'id': 'lon_deg'}))
-    lon_min = forms.DecimalField(label='Longitude Minutes', required=False, widget=forms.NumberInput(attrs={'placeholder': 'Minutes', 'id': 'lon_min'}))
-    utm_zone = forms.IntegerField(label='UTM Zone', required=False, widget=forms.NumberInput(attrs={'placeholder': 'Zone', 'id': 'utm_zone'}))
-    hemisphere = forms.ChoiceField(label='Hemisphere', required=False, choices=[('N', 'Northern'), ('S', 'Southern')], widget=forms.Select(attrs={'id': 'hemisphere'}))
-    utm_x = forms.DecimalField(label='UTM X', required=False, widget=forms.NumberInput(attrs={'step': 'any', 'id': 'utm_x'}))
-    utm_y = forms.DecimalField(label='UTM Y', required=False, widget=forms.NumberInput(attrs={'step': 'any', 'id': 'utm_y'}))
+    conversion_type = forms.ChoiceField(
+        label='Conversion Type',
+        required=True,
+        choices=[('geographic_to_utm', 'Geographic to UTM'), ('utm_to_geographic', 'UTM to Geographic')]
+    )
+    lat_deg = forms.DecimalField(
+        label='Latitude Degrees',
+        required=False,
+        widget=forms.NumberInput(attrs={'placeholder': 'Degrees', 'id': 'lat_deg'})
+    )
+    lat_min = forms.DecimalField(
+        label='Latitude Minutes',
+        required=False,
+        widget=forms.NumberInput(attrs={'placeholder': 'Minutes', 'id': 'lat_min'})
+    )
+    lon_deg = forms.DecimalField(
+        label='Longitude Degrees',
+        required=False,
+        widget=forms.NumberInput(attrs={'placeholder': 'Degrees', 'id': 'lon_deg'})
+    )
+    lon_min = forms.DecimalField(
+        label='Longitude Minutes',
+        required=False,
+        widget=forms.NumberInput(attrs={'placeholder': 'Minutes', 'id': 'lon_min'})
+    )
+    utm_zone = forms.IntegerField(
+        label='UTM Zone',
+        required=False,
+        widget=forms.NumberInput(attrs={'placeholder': 'Zone', 'id': 'utm_zone'})
+    )
+    hemisphere = forms.ChoiceField(
+        label='Hemisphere',
+        required=False,
+        choices=[('N', 'Northern'), ('S', 'Southern')],
+        widget=forms.Select(attrs={'id': 'hemisphere'})
+    )
+    utm_x = forms.DecimalField(
+        label='UTM X',
+        required=False,
+        widget=forms.NumberInput(attrs={'step': 'any', 'id': 'utm_x'})
+    )
+    utm_y = forms.DecimalField(
+        label='UTM Y',
+        required=False,
+        widget=forms.NumberInput(attrs={'step': 'any', 'id': 'utm_y'})
+    )
 
     def __init__(self, *args, **kwargs):
         super(YourForm, self).__init__(*args, **kwargs)
         for field_name, field in self.fields.items():
             field.widget.attrs.update({'class': 'wide-input'})
+
 
