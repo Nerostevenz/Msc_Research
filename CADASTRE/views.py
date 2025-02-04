@@ -29,6 +29,12 @@ from django.contrib.auth.models import User
 from django.db import IntegrityError
 from django.shortcuts import redirect, render
 from .models import Plan, Coordinate
+from django.shortcuts import render, redirect
+from django.contrib import messages
+from geopy.geocoders import Photon
+from geopy.exc import GeocoderTimedOut, GeocoderServiceError
+from .forms import UserUpdateForm, ProfileUpdateForm
+
 
 @login_required
 def add_plan(request):
@@ -158,6 +164,7 @@ def download_csv(request):
     
     return response
 
+
 @login_required
 def update_profile(request):
     if request.method == 'POST':
@@ -165,20 +172,29 @@ def update_profile(request):
         profile_form = ProfileUpdateForm(request.POST, request.FILES, instance=request.user.profile)
         
         if user_form.is_valid() and profile_form.is_valid():
-            user_form.save() 
+            user_form.save()
             profile = profile_form.save(commit=False)
             profile.user = request.user
-            geolocator = Photon(user_agent="myGeocoder")
-            location = geolocator.geocode(profile.address)
-            if location:
-                profile.latitude = location.latitude
-                profile.longitude = location.longitude
+            
+            # Geocoding with error handling
+            geolocator = Photon(user_agent="myGeocoder", timeout=5)  # Set timeout to 5 seconds
+            try:
+                location = geolocator.geocode(profile.address)
+                if location:
+                    profile.latitude = location.latitude
+                    profile.longitude = location.longitude
+                else:
+                    messages.warning(request, 'Address not found. Coordinates not updated.')
+            except (GeocoderTimedOut, GeocoderServiceError) as e:
+                messages.warning(request, f'Geocoding service error: {e}. Address not updated.')
+
             profile.save()
             messages.success(request, 'Your profile has been updated!')
             return redirect('profile')
     else:
         user_form = UserUpdateForm(instance=request.user)
         profile_form = ProfileUpdateForm(instance=request.user.profile)
+    
     context = {
         'user_form': user_form,
         'profile_form': profile_form
